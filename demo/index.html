@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instrument Status Card: live demo</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; padding: 24px 16px 48px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f3f4f6; color: #111827; }
+      body[data-scheme="dark"] { background: #111318; color: #e5e7eb; }
+      main { max-width: 1024px; margin: 0 auto; }
+      /* ?shot leaves only the cards, for a screenshot. */
+      body[data-shot] .intro { display: none; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      p { margin: 0 0 16px; line-height: 1.5; }
+      a { color: inherit; }
+      .bar { display: flex; gap: 8px; margin: 0 0 20px; }
+      button { font: inherit; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+      button[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+      /* Laid out as a sections view lays cards out: sections 320 to 500 pixels wide,
+         each a grid of 12 columns. A card takes the columns it asks for. */
+      .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 500px)); gap: 24px; justify-content: center; align-items: start; }
+      .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+    </style>
+    <!-- Home Assistant's demo: real dashboard cards on a made-up home, all in the browser. -->
+    <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
+    <!-- The card, after the demo's script. -->
+    <script type="module" src="./instrument-status-card.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <h1>Instrument Status Card</h1>
+        <p>
+          The card running in Home Assistant's own demo, on a made-up home with a garden and a
+          workshop. The buttons work: start, stop and dock the mower, or reset its blade timer.
+          Installing and every option:
+          <a href="https://github.com/markmalek/instrument-status-card">the README</a>.
+        </p>
+        <div class="bar">
+          <button type="button" data-set="light">Light</button>
+          <button type="button" data-set="dark">Dark</button>
+        </div>
+      </header>
+
+      <ha-embed-provider id="home">
+        <script type="application/json">
+          [
+            { "entity_id": "lawn_mower.clover", "state": "mowing", "attributes": { "friendly_name": "Clover" } },
+            { "entity_id": "sensor.clover_mode", "state": "lawn", "attributes": { "friendly_name": "Clover mode" } },
+            { "entity_id": "sensor.clover_time_left", "state": "420", "attributes": { "friendly_name": "Clover time left", "unit_of_measurement": "s" } },
+            { "entity_id": "sensor.clover_runs", "state": "212", "attributes": { "friendly_name": "Clover runs" } },
+            { "entity_id": "sensor.clover_blades", "state": "ok", "attributes": { "friendly_name": "Clover blades" } },
+            { "entity_id": "button.clover_reset_blade_timer", "state": "unknown", "attributes": { "friendly_name": "Clover reset blade timer" } },
+
+            { "entity_id": "lawn_mower.daisy", "state": "docked", "attributes": { "friendly_name": "Daisy" } },
+            { "entity_id": "sensor.daisy_blades", "state": "worn", "attributes": { "friendly_name": "Daisy blades" } },
+            { "entity_id": "sensor.daisy_runs", "state": "87", "attributes": { "friendly_name": "Daisy runs" } },
+            { "entity_id": "sensor.daisy_battery", "state": "100", "attributes": { "friendly_name": "Daisy battery", "unit_of_measurement": "%" } },
+            { "entity_id": "button.daisy_reset_blade_timer", "state": "unknown", "attributes": { "friendly_name": "Daisy reset blade timer" } },
+
+            { "entity_id": "sensor.workshop_printer_status", "state": "printing", "attributes": { "friendly_name": "Workshop printer" } },
+            { "entity_id": "sensor.workshop_printer_job", "state": "Hinge_bracket_v2_plate_2", "attributes": { "friendly_name": "Workshop printer job" } },
+            { "entity_id": "sensor.workshop_printer_progress", "state": "62", "attributes": { "friendly_name": "Workshop printer progress", "unit_of_measurement": "%" } },
+            { "entity_id": "sensor.workshop_printer_time_left", "state": "0.8", "attributes": { "friendly_name": "Workshop printer time left", "unit_of_measurement": "h" } },
+            { "entity_id": "sensor.workshop_printer_layer", "state": "40", "attributes": { "friendly_name": "Workshop printer layer" } },
+            { "entity_id": "sensor.workshop_printer_layers", "state": "64", "attributes": { "friendly_name": "Workshop printer layers" } },
+            { "entity_id": "sensor.workshop_printer_weight", "state": "48.84", "attributes": { "friendly_name": "Workshop printer weight", "unit_of_measurement": "g" } },
+            { "entity_id": "image.workshop_printer_cover", "state": "2026-03-14T10:50:12+00:00", "attributes": { "friendly_name": "Workshop printer cover" } },
+
+            { "entity_id": "sensor.washer_status", "state": "paused", "attributes": { "friendly_name": "Washer" } },
+            { "entity_id": "sensor.washer_program", "state": "cotton_40", "attributes": { "friendly_name": "Washer program" } },
+            { "entity_id": "sensor.washer_progress", "state": "40", "attributes": { "friendly_name": "Washer progress", "unit_of_measurement": "%" } },
+            { "entity_id": "sensor.washer_time_left", "state": "52", "attributes": { "friendly_name": "Washer time left", "unit_of_measurement": "min" } },
+
+            { "entity_id": "sensor.kiln_status", "state": "finished", "attributes": { "friendly_name": "Kiln" } },
+            { "entity_id": "sensor.kiln_peak", "state": "1222", "attributes": { "friendly_name": "Kiln peak", "unit_of_measurement": "°C" } },
+            { "entity_id": "sensor.kiln_temperature", "state": "184", "attributes": { "friendly_name": "Kiln temperature", "unit_of_measurement": "°C" } },
+
+            { "entity_id": "sensor.pond_pump_status", "state": "unavailable", "attributes": { "friendly_name": "Pond pump" } }
+          ]
+        </script>
+
+        <div class="sections">
+        <div class="grid">
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-status-card
+              entity: lawn_mower.clover
+              name: Clover
+              scope: Back lawn
+              states:
+                mowing: { label: Mowing, tone: active }
+                paused: { label: Paused, tone: attention }
+                returning: { label: Returning, tone: active, title: Heading for its base }
+                docked: { label: Idle, title: Ready on its base }
+                error: { label: Error, tone: fail }
+              title:
+                entity: sensor.clover_mode
+                map: { lawn: Whole lawn, edge: Edge cut }
+              progress:
+                remaining: sensor.clover_time_left
+                start: { entity: sensor.clover_time_left, attribute: started_at }
+                end: { entity: sensor.clover_time_left, attribute: ends_at }
+              stats:
+                - { name: Started, entity: sensor.clover_time_left, attribute: started_at, format: time, show: [mowing, paused] }
+                - { name: Runs, entity: sensor.clover_runs }
+              alerts:
+                - entity: sensor.clover_blades
+                  state: worn
+                  pill: Blades worn
+                  message: Clover's blades are worn. Change them, then reset the blade timer.
+                  button: { name: Reset timer, icon: reset, entity: button.clover_reset_blade_timer }
+              buttons:
+                - { name: Stop, icon: stop, action: lawn_mower.pause, show: mowing, confirm: true }
+                - { name: Dock, icon: up, action: lawn_mower.dock, show: [mowing, paused] }
+                - { name: Start, icon: play, action: lawn_mower.start_mowing, show: [docked, paused], primary: true }
+            </script>
+          </ha-embed-card>
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-status-card
+              entity: lawn_mower.daisy
+              name: Daisy
+              scope: Front lawn
+              states:
+                mowing: { label: Mowing, tone: active }
+                docked: { label: Idle, title: Ready on its base }
+              stats:
+                - { name: Battery, entity: sensor.daisy_battery }
+                - { name: Runs, entity: sensor.daisy_runs }
+              alerts:
+                - entity: sensor.daisy_blades
+                  state: worn
+                  pill: Blades worn
+                  message: Daisy's blades are worn. Change them, then reset the blade timer.
+                  button: { name: Reset timer, icon: reset, entity: button.daisy_reset_blade_timer }
+              buttons:
+                - { name: Start, icon: play, action: lawn_mower.start_mowing, show: docked, primary: true }
+                - { name: Dock, icon: up, action: lawn_mower.dock, show: mowing }
+            </script>
+          </ha-embed-card>
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-status-card
+              entity: sensor.kiln_status
+              name: Kiln
+              scope: Studio
+              states:
+                firing: { label: Firing, tone: active }
+                cooling: { label: Cooling, tone: active }
+                finished: { label: Finished, tone: done, title: Glaze firing done, caption: Leave the lid shut until it is under 60 °C. }
+              stats:
+                - { name: Peak, entity: sensor.kiln_peak }
+                - { name: Now, entity: sensor.kiln_temperature }
+            </script>
+          </ha-embed-card>
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-status-card
+              entity: sensor.pond_pump_status
+              name: Pond pump
+              scope: Garden
+            </script>
+          </ha-embed-card>
+        </div>
+        <div class="grid">
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-status-card
+              entity: sensor.workshop_printer_status
+              name: Print
+              scope: Workshop
+              picture: image.workshop_printer_cover
+              states:
+                printing: { label: Printing, tone: active }
+                paused: { label: Paused, tone: attention }
+                finished: { label: Finished, tone: done }
+                failed: { label: Failed, tone: fail }
+              title: { entity: sensor.workshop_printer_job, format: words }
+              progress:
+                percent: sensor.workshop_printer_progress
+                remaining: sensor.workshop_printer_time_left
+              stats:
+                - { name: Layer, entity: sensor.workshop_printer_layer, of: sensor.workshop_printer_layers }
+                - { name: Weight, entity: sensor.workshop_printer_weight, decimals: 1 }
+              grid_options:
+                columns: 12
+            </script>
+          </ha-embed-card>
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-status-card
+              entity: sensor.washer_status
+              name: Washer
+              scope: Utility room
+              states:
+                washing: { label: Washing, tone: active }
+                paused: { label: Paused, tone: attention, caption: Door unlocked. Close it to carry on. }
+                finished: { label: Finished, tone: done }
+              title:
+                entity: sensor.washer_program
+                map: { cotton_40: Cotton 40 °C, quick_30: Quick 30 °C }
+              progress:
+                percent: sensor.washer_progress
+                remaining: sensor.washer_time_left
+              grid_options:
+                columns: 12
+            </script>
+          </ha-embed-card>
+        </div>
+        </div>
+      </ha-embed-provider>
+    </main>
+
+    <script type="module">
+      const provider = document.querySelector("ha-embed-provider");
+      const buttons = [...document.querySelectorAll("button[data-set]")];
+      const dark = matchMedia("(prefers-color-scheme: dark)");
+
+      /** Light or dark for the page and for the demo's cards. */
+      function set(scheme) {
+        provider.setAttribute("color-scheme", scheme);
+        document.body.dataset.scheme = scheme;
+        for (const button of buttons) {
+          button.setAttribute("aria-pressed", String(button.dataset.set === scheme));
+        }
+      }
+      for (const button of buttons) button.addEventListener("click", () => set(button.dataset.set));
+      // ?scheme=dark or ?scheme=light opens the page in that mode. For a screenshot,
+      // ?still keeps the readings where they are and ?shot leaves only the cards.
+      const query = new URLSearchParams(location.search);
+      if (query.has("shot")) document.body.dataset.shot = "";
+      const asked = query.get("scheme");
+      set(asked === "dark" || asked === "light" ? asked : dark.matches ? "dark" : "light");
+
+      await customElements.whenDefined("ha-embed-provider");
+      await provider.updateComplete;
+      const entity = (id) => provider.hass?.mockEntities?.[id];
+      const update = (id, state, attributes) =>
+        entity(id)?.update(attributes ? { state, attributes } : { state });
+
+      // The print's cover: a drawing made for this page, in place of a slicer's picture.
+      const cover =
+        "data:image/svg+xml," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84"><rect width="84" height="84" fill="#1b2433"/><path d="M14 60 42 46l28 14-28 14Z" fill="#2b3a52"/><path d="M26 30v22l16 8V38Z" fill="#4c8dff"/><path d="M58 30v22l-16 8V38Z" fill="#2f6fe0"/><path d="M26 30l16-8 16 8-16 8Z" fill="#79aaff"/><circle cx="42" cy="30" r="3.2" fill="#1b2433"/></svg>',
+        );
+      update("image.workshop_printer_cover", "2026-03-14T10:50:12+00:00", {
+        friendly_name: "Workshop printer cover",
+        entity_picture: cover,
+      });
+
+      // The mower is a little under two hours into a two-hour run, whenever the page opens.
+      const RUN_MS = 2 * 60 * 60 * 1000;
+      const iso = (time) => new Date(time).toISOString();
+      function run(leftSeconds) {
+        const ends = Date.now() + leftSeconds * 1000;
+        update("sensor.clover_time_left", String(leftSeconds), {
+          friendly_name: "Clover time left",
+          unit_of_measurement: "s",
+          started_at: iso(ends - RUN_MS),
+          ends_at: iso(ends),
+        });
+      }
+      run(420);
+
+      // The buttons work: Home Assistant's demo plays the mower's part (a mower sent to
+      // its base takes a few seconds to get there). The page plays the rest.
+      provider.hass.mockService("button", "press", (data) => {
+        const ids = [data?.entity_id ?? []].flat();
+        for (const id of ids) {
+          update(id.replace("button.", "sensor.").replace("_reset_blade_timer", "_blades"), "ok");
+        }
+      });
+      // A mower that sets off again starts a new two-hour run.
+      let was = provider.hass.states["lawn_mower.clover"]?.state;
+      if (!query.has("still")) setInterval(() => {
+        const now = provider.hass.states["lawn_mower.clover"]?.state;
+        if (now === "mowing" && was === "docked") run(RUN_MS / 1000);
+        was = now;
+      }, 500);
+
+      // The print moves on by itself, so the card can be seen updating in place.
+      if (!query.has("still")) setInterval(() => {
+        const now = Number(provider.hass?.states["sensor.workshop_printer_progress"]?.state);
+        if (!Number.isFinite(now)) return;
+        const next = now >= 99 ? 12 : now + 1;
+        update("sensor.workshop_printer_progress", String(next));
+        update("sensor.workshop_printer_layer", String(Math.max(1, Math.round((next / 100) * 64))));
+        update("sensor.workshop_printer_time_left", ((100 - next) * 0.021).toFixed(2));
+      }, 4000);
+    </script>
+  </body>
+</html>
