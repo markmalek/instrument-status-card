@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.0.2
+
+- On a card 300 pixels wide or less, the name in the header is 10 pixels, from 12,
+  so a short name and its state stay on one line.
+
 ## 1.0.1
 
 - The title is 16 pixels again, from 20, so a long name such as a print's fits on

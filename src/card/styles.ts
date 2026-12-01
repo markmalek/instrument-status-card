@@ -325,6 +325,9 @@ ha-card[data-tone="attention"] { --ha-card-border-color: var(--status-ask-line);
   .sc-notch { inset-inline-start: ${space(4)}; }
   .sc-pic { width: 64px; height: 64px; }
   .sc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The name and the state stay on one line where they can: a short name such as
+     "1 · UDM PRO" with "Online" beside it needs a few pixels more than 12 pixels give. */
+  .sc-label, .sc-sep { font-size: ${size("xs")}; }
 }
 `;
 
