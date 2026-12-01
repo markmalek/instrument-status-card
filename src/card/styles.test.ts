@@ -205,7 +205,9 @@ test("the card fills the cell a layout gives it", () => {
 test("sizes, spacing, corners and fonts read Home Assistant's tokens", () => {
   // Each token carries its own default, for a Home Assistant that does not have it.
   assert.match(rule(".sc", rules), /gap: var\(--ha-space-3, 12px\);/);
-  assert.match(rule(".sc-title", rules), /font-size: var\(--ha-font-size-xl, 20px\);/);
+  // A print's name is often long: at 16 pixels two lines hold about 60 characters on a
+  // card half a section wide, which 20 pixels cut short.
+  assert.match(rule(".sc-title", rules), /font-size: var\(--ha-font-size-l, 16px\);/);
   assert.match(rule(".sc-alert", rules), /border-radius: var\(--ha-border-radius-md, 8px\);/);
   assert.match(rule(".sc-stats", rules), /border-top: var\(--ha-border-width-sm, 1px\) dashed/);
   assert.match(STYLES, /--status-mono: var\(--ha-font-family-code, /);
@@ -295,6 +297,7 @@ test("a state too long for the header's line moves under the name", () => {
 test("a narrow card tightens up", () => {
   const narrow = rules.match(/@container sc \(max-width: 300px\) \{([\s\S]*?)\n\}/)?.[1] ?? "";
   assert.match(narrow, /\.sc-stats \{ grid-template-columns: repeat\(2, /);
-  assert.match(narrow, /\.sc-title \{ font-size: var\(--ha-font-size-l, 16px\); \}/);
+  // The title keeps its size: it is already the size the narrow card had.
+  assert.equal(narrow.includes(".sc-title"), false);
   assert.match(rule(".sc-mount", rules), /container: sc \/ inline-size;/);
 });
