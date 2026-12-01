@@ -152,7 +152,7 @@ const themed = (palette: Palette) =>
 /** Home Assistant's spacing token for `steps` of 4 pixels. */
 const space = (steps: number) => `var(--ha-space-${steps}, ${steps * 4}px)`;
 
-const FONT_SIZES = { xs: 10, s: 12, m: 14, l: 16, xl: 20 } as const;
+const FONT_SIZES = { xs: 10, s: 12, m: 14, l: 16 } as const;
 /** Home Assistant's font size token. */
 const size = (name: keyof typeof FONT_SIZES) =>
   `var(--ha-font-size-${name}, ${FONT_SIZES[name]}px)`;
@@ -271,7 +271,7 @@ ha-card[data-tone="attention"] { --ha-card-border-color: var(--status-ask-line);
 .sc-pic { flex: none; width: 84px; height: 84px; border-radius: ${radius("md")}; overflow: hidden; background: var(--status-inset); }
 .sc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sc-words { display: flex; flex-direction: column; gap: ${space(1)}; min-width: 0; }
-.sc-title { font-family: var(--status-sans); font-size: ${size("xl")}; line-height: 1.3; font-weight: 600; color: var(--status-strong); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-title { font-family: var(--status-sans); font-size: ${size("l")}; line-height: 1.3; font-weight: 600; color: var(--status-strong); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sc-caption { font-family: var(--status-sans); font-size: ${size("s")}; line-height: 1.5; color: var(--status-soft); overflow-wrap: anywhere; }
 
 /* progress */
@@ -324,7 +324,6 @@ ha-card[data-tone="attention"] { --ha-card-border-color: var(--status-ask-line);
   .sc { padding: ${space(4)} ${space(4)} ${space(3)}; }
   .sc-notch { inset-inline-start: ${space(4)}; }
   .sc-pic { width: 64px; height: 64px; }
-  .sc-title { font-size: ${size("l")}; }
   .sc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 `;

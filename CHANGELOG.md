@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.0.1
+
+- The title is 16 pixels again, from 20, so a long name such as a print's fits on
+  its two lines. It is the size the card had before it was published.
+
 ## 1.0.0
 
 - First release: one device's state, title, picture, progress bar, stats, alerts and
