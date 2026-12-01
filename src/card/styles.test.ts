@@ -299,5 +299,9 @@ test("a narrow card tightens up", () => {
   assert.match(narrow, /\.sc-stats \{ grid-template-columns: repeat\(2, /);
   // The title keeps its size: it is already the size the narrow card had.
   assert.equal(narrow.includes(".sc-title"), false);
+  // The name is smaller, so a short name keeps its state beside it.
+  assert.match(narrow, /\.sc-label, \.sc-sep \{ font-size: var\(--ha-font-size-xs, 10px\); \}/);
+  // A wide card keeps the larger name.
+  assert.match(rule(".sc-label", rules), /font-size: var\(--ha-font-size-s, 12px\);/);
   assert.match(rule(".sc-mount", rules), /container: sc \/ inline-size;/);
 });
